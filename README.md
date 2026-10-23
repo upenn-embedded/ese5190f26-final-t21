@@ -1,14 +1,14 @@
 # Final Project
 
-**Team Number:**
+**Team Number:** 21
 
 **Team Name:**
 
 | Team Member Name | Email Address       |
 |------------------|---------------------|
-| [Name 1]         | [Email 1]           |
-| [Name 2]         | [Email 2]           |
-| [Name 3]         | [Email 3]           |
+| Jiahao Ren       | jiahren@engineering.upenn.edu         |
+| Wenhao Lai     | wenhao03@engineering.upenn.edu           |
+| Wenbo Qu         | qu8@engineering.upenn.edu           |
 
 **GitHub Repository URL:**
 
