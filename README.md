@@ -10,7 +10,7 @@
 | Wenhao Lai     | wenhao03@engineering.upenn.edu           |
 | Wenbo Qu         | qu8@engineering.upenn.edu           |
 
-**GitHub Repository URL:**
+**GitHub Repository URL:** https://github.com/upenn-embedded/ese5190f26-final-t21.git
 
 **GitHub Pages Website URL:** [for final submission]*
 
