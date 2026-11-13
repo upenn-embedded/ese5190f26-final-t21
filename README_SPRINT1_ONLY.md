@@ -18,7 +18,7 @@
 
 **Blynk mobile interface:**
 
-<img src="images/sprint1_blynk_mobile.jpg" alt="Blynk mobile dashboard with Up, Down, Left, Right buttons" width="260">
+<img src="images/sprint1_blynk_mobile.png" alt="Blynk mobile dashboard with Up, Down, Left, Right buttons" width="260">
 
 *Figure 7. Blynk mobile dashboard configured with four directional buttons.*
 
