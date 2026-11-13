@@ -1,0 +1,71 @@
+#define BLYNK_TEMPLATE_ID "TMPL2aHemgaTA"
+#define BLYNK_TEMPLATE_NAME "ESE5190 Lab4"
+#define BLYNK_AUTH_TOKEN "M8oRs7Ac61NRk9bP3EIMVV8iNlm4NGe2"
+
+#include <WiFi.h>
+#include <BlynkSimpleEsp32.h>
+
+char ssid[] = "";
+char pass[] = "";
+
+// Keep existing UP and DOWN GPIO assignments.
+#define UP_PIN     5
+#define DOWN_PIN   6
+#define LEFT_PIN   9
+#define RIGHT_PIN 10
+
+const uint8_t directionPins[4] = { UP_PIN, DOWN_PIN, LEFT_PIN, RIGHT_PIN };
+const char* directionNames[4] = { "UP", "DOWN", "LEFT", "RIGHT" };
+bool pressed[4] = { false, false, false, false };
+
+void stopAll() {
+  bool wasMoving = false;
+  for (uint8_t i = 0; i < 4; ++i) {
+    if (pressed[i]) wasMoving = true;
+    pressed[i] = false;
+    digitalWrite(directionPins[i], LOW);
+  }
+  if (wasMoving) Serial.println("STOP");
+}
+
+void handleDirection(uint8_t dir, bool isPressed) {
+  if (pressed[dir] == isPressed) return;
+  pressed[dir] = isPressed;
+  digitalWrite(directionPins[dir], isPressed ? HIGH : LOW);
+
+  if (isPressed) {
+    Serial.println(directionNames[dir]);
+  } else {
+    bool anyPressed = false;
+    for (uint8_t i = 0; i < 4; ++i) {
+      if (pressed[i]) { anyPressed = true; break; }
+    }
+    if (!anyPressed) Serial.println("STOP");
+  }
+}
+
+// Mapping: UP=V1, DOWN=V2, LEFT=V3, RIGHT=V4.
+BLYNK_WRITE(V1) { handleDirection(0, param.asInt() != 0); }
+BLYNK_WRITE(V2) { handleDirection(1, param.asInt() != 0); }
+BLYNK_WRITE(V3) { handleDirection(2, param.asInt() != 0); }
+BLYNK_WRITE(V4) { handleDirection(3, param.asInt() != 0); }
+
+BLYNK_CONNECTED() {
+  stopAll();
+  Serial.println("Blynk connected");
+}
+
+void setup() {
+  Serial.begin(115200);
+  for (uint8_t i = 0; i < 4; ++i) {
+    pinMode(directionPins[i], OUTPUT);
+    digitalWrite(directionPins[i], LOW);
+  }
+  Serial.println("Starting Blynk controller...");
+  Blynk.begin(BLYNK_AUTH_TOKEN, ssid, pass);
+}
+
+void loop() {
+  Blynk.run();
+  if (!Blynk.connected()) stopAll();
+}
