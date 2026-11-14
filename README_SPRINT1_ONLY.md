@@ -31,6 +31,8 @@
 #### 1.3 Raspberry Pi 5 Visual-Tracking Development
 
 - A team member began developing a camera-based visual tracking / following subsystem using a **Raspberry Pi 5 (8 GB)**. We have successfully configurate the raspberrypi 5, including the virtual development environment which installs the related python development kits and finished the hardwire configuration such as camera.![alt text](images/raspberrypi_camera_test.png)
+we also ran a pretrained model to test if raspberrypi can work normally![Uploading image.png…]()
+
 - The work is currently in development. No completed tracking accuracy, latency, or person-following performance results are claimed at this stage.
 - Integration with the main motor-control system remains pending.
 
