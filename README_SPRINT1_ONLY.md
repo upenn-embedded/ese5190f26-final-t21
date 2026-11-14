@@ -35,6 +35,7 @@ we also ran a pretrained model to test if raspberrypi can work normally.
 ![alt text](images/detected.png)
 - The work is currently in development. No completed tracking accuracy, latency, or person-following performance results are claimed at this stage.
 - Integration with the main motor-control system remains pending.
+- We also try to train the model on two Raspberry Pi to ensure the accuracy of the model is high enough, which ensures the success of this project. 
 
 #### 1.4 Proof of Work and Requirement Validation
 
