@@ -63,7 +63,8 @@ The AI subsystem currently performs visual detection and tracking. Communication
 
 *Figure 10. YOLO11 Nano and ByteTrack human tracking displaying the target ID, bounding box, confidence score, and direction.*
 
-![Uploading Screenshot 2026-11-18 at 17.44.01.png…]()
+<img width="789" height="604" alt="Screenshot 2026-11-18 at 17 44 01" src="https://github.com/user-attachments/assets/ed081716-917c-40eb-a253-b68f8ab548aa" />
+
 
 
 *Figure 11. Live camera interface showing the NO PERSON state.*
@@ -87,8 +88,8 @@ We connected an ultrasonic distance sensor to the microcontroller using a breadb
 - Integration with automatic braking and rear obstacle warning remains pending.
 
 **Proof of Work:**
+<img width="3024" height="4032" alt="IMG_6071" src="https://github.com/user-attachments/assets/e4bc9163-0db9-4c9f-b940-73f0c21419db" />
 
-![Ultrasonic Distance Sensor](images/sprint2_ultrasonic.jpg)
 
 *Figure 12. Ultrasonic distance sensor connected on a breadboard for preliminary distance measurement testing.*
 
