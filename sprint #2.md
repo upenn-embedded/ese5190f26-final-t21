@@ -1,3 +1,4 @@
+<img width="787" height="646" alt="Screenshot 2026-11-18 at 18 03 48" src="https://github.com/user-attachments/assets/8d53834f-199d-4a05-bd73-64bb6b221796" />
 
 # Sprint #2 — November 20, 2026
 
@@ -26,7 +27,8 @@ We connected the PAJ7620U2 gesture recognition sensor to the microcontroller thr
 
 **Proof of Work:**
 
-![Gesture Recognition](images/sprint2_gesture.jpg)
+<img width="787" height="646" alt="Screenshot 2026-11-18 at 18 03 48" src="https://github.com/user-attachments/assets/41495874-7b86-41aa-b00f-b3b0270e549a" />
+
 
 *Figure 9. PAJ7620U2 gesture recognition results displayed through the Serial Monitor.*
 
