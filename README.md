@@ -20,7 +20,7 @@
 - [8. Final Demo](#8-final-demo)
 - [9. Sprint Planning](#9-sprint-planning)
 - [Sprint #1 — November 13, 2026](#sprint-1--november-13-2026)
-
+- [Sprint #2 — November 20, 2026](#sprint-2--november-20-2026)
 ---
 
 ## 1. Abstract
@@ -305,7 +305,7 @@ These are the preliminary responsibilities from the proposal; assignments for ea
 
 #### 1.3 Raspberry Pi 5 Visual-Tracking Development
 
-- A team member began developing a camera-based visual tracking / following subsystem using a **Raspberry Pi 5 (8 GB)**. We have successfully configurate the raspberrypi 5, including the virtual development environment which installs the related python development kits and finished the hardwire configuration such as camera.![alt text](images/raspberrypi_camera_test.png)
+- A team member began developing a camera-based visual tracking / following subsystem using a **Raspberry Pi 5 (8 GB)**. We have successfully configurate the raspberrypi 5, including the virtual development environment which installs the related python development kits and finished the hardwire configuration such as camera.
 we also ran a pretrained model to test if raspberrypi can work normally.
 ![alt text](images/detected.png)
 - The work is currently in development. No completed tracking accuracy, latency, or person-following performance results are claimed at this stage.
