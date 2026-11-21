@@ -26,14 +26,19 @@ We connected the PAJ7620U2 gesture recognition sensor to the microcontroller thr
 
 **Proof of Work:**
 
-<img width="894" height="525" alt="4b25ea8cd4cb78154a188fb94b8678e0" src="https://github.com/user-attachments/assets/dfeb86b8-2a17-4d44-b165-284c90897978" />
-
+![Gesture Recognition](https://github.com/user-attachments/assets/dfeb86b8-2a17-4d44-b165-284c90897978)
 
 *Figure 9. PAJ7620U2 gesture recognition results displayed through the Serial Monitor.*
 
 ### 1.2 Raspberry Pi 5 — AI Human Detection and Tracking
 
 We developed and tested a real-time human detection and tracking subsystem using a Raspberry Pi 5 (8 GB) and a camera.
+
+**Hardware Setup:**
+
+- Connected the Raspberry Pi camera to the Raspberry Pi 5 using a camera ribbon cable.
+- Powered and configured the Raspberry Pi 5 for camera-based AI development.
+- Successfully initialized the camera for real-time video capture.
 
 **Implementation:**
 
@@ -59,15 +64,18 @@ The AI subsystem currently performs visual detection and tracking. Communication
 
 **Proof of Work:**
 
-<img width="787" height="646" alt="Screenshot 2026-11-18 at 18 03 48" src="https://github.com/user-attachments/assets/41495874-7b86-41aa-b00f-b3b0270e549a" />
-
-*Figure 10. YOLO11 Nano and ByteTrack human tracking displaying the target ID, bounding box, confidence score, and direction.*
-
-<img width="789" height="604" alt="Screenshot 2026-11-18 at 17 44 01" src="https://github.com/user-attachments/assets/ed081716-917c-40eb-a253-b68f8ab548aa" />
+<img width="4284" height="5712" alt="IMG_6069 2" src="https://github.com/user-attachments/assets/f1eefd8c-1778-4f84-ab8a-1a35fdd853a6" />
 
 
+*Figure 10. Raspberry Pi 5 connected to the camera through a ribbon cable for AI-based human detection and tracking.*
 
-*Figure 11. Live camera interface showing the NO PERSON state.*
+![Human Tracking](https://github.com/user-attachments/assets/41495874-7b86-41aa-b00f-b3b0270e549a)
+
+*Figure 11. YOLO11 Nano and ByteTrack human tracking displaying the target ID, bounding box, confidence score, and direction.*
+
+![No Person Detection](https://github.com/user-attachments/assets/ed081716-917c-40eb-a253-b68f8ab548aa)
+
+*Figure 12. Live camera interface showing the NO PERSON state.*
 
 ### 1.3 Ultrasonic Distance Sensor Testing
 
@@ -88,10 +96,10 @@ We connected an ultrasonic distance sensor to the microcontroller using a breadb
 - Integration with automatic braking and rear obstacle warning remains pending.
 
 **Proof of Work:**
-<img width="3024" height="4032" alt="IMG_6071" src="https://github.com/user-attachments/assets/e4bc9163-0db9-4c9f-b940-73f0c21419db" />
 
+![Ultrasonic Distance Sensor](https://github.com/user-attachments/assets/e4bc9163-0db9-4c9f-b940-73f0c21419db)
 
-*Figure 12. Ultrasonic distance sensor connected on a breadboard for preliminary distance measurement testing.*
+*Figure 13. Ultrasonic distance sensor connected on a breadboard for preliminary distance measurement testing.*
 
 ### 1.4 SRS and HRS Requirement Validation
 
@@ -141,7 +149,7 @@ The robot shall recognize and respond to at least four supported PAJ7620U2 gestu
 
 **Status: PARTIALLY VERIFIED — Code Implementation Completed**
 
-The software implementation and preliminary functional testing were successful. Full robot movement testing and response-time validation will be completed after chassis assembly and motor integration.
+The software implementation and preliminary functional testing were successful. Full robot movement testing and response-time validation remain pending until chassis assembly and motor integration.
 
 **Evidence:** Figure 9.
 
@@ -172,7 +180,7 @@ The robot shall achieve human detection and tracking using a YOLO model.
 
 The standalone AI subsystem satisfies the current SRS-08 human detection and tracking requirement. Autonomous robot movement based on visual tracking has not yet been implemented.
 
-**Evidence:** Figures 10 and 11.
+**Evidence:** Figures 10, 11, and 12.
 
 #### HRS-02 — Front Obstacle Detection
 
@@ -190,7 +198,7 @@ The front sensing subsystem shall detect obstacles at distances of at least 20 c
 
 Quantitative test results demonstrating detection at 20 cm or greater have not yet been documented. Integration with the robot's front obstacle-detection system is still pending.
 
-**Evidence:** Figure 12.
+**Evidence:** Figure 13.
 
 ### 1.5 Challenges and Observations
 
@@ -225,6 +233,7 @@ During Sprint #2, our team made progress in gesture recognition, ultrasonic sens
 - PAJ7620U2 gesture recognition through I2C.
 - Gesture command-processing firmware implementation and preliminary testing.
 - Recognition of six supported gesture commands.
+- Raspberry Pi 5 camera setup and configuration.
 - YOLO11 Nano real-time human detection.
 - ByteTrack person tracking with target IDs.
 - LEFT/CENTER/RIGHT/NO PERSON classification.
@@ -234,6 +243,15 @@ During Sprint #2, our team made progress in gesture recognition, ultrasonic sens
 **Previously Developed:**
 
 - ESP32 Wi-Fi/Blynk remote-command reception prototype from Sprint #1.
+
+**Requirement Validation Summary:**
+
+| Requirement | Status | Evidence |
+|---|---|---|
+| HRS-05 — Gesture Recognition Sensor | PASS — Functional Validation | Figure 9 |
+| SRS-06 — Gesture Command Recognition and Response | PARTIALLY VERIFIED | Figure 9 |
+| SRS-08 — Human Detection and Tracking | PASS — Functional Validation | Figures 10–12 |
+| HRS-02 — Front Obstacle Detection | IN PROGRESS | Figure 13 |
 
 **Remaining Work:**
 
