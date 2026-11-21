@@ -3,69 +3,68 @@
 
 ## 1. Progress Over the Past Week
 
-During Sprint #2, our team focused on gesture recognition, ultrasonic distance sensing, and AI-based human detection and tracking. We successfully demonstrated the PAJ7620U2 gesture recognition system and the Raspberry Pi 5 human detection and tracking subsystem.
+During Sprint #2, our team focused on developing and testing the gesture recognition system, ultrasonic distance sensing, and AI-based human detection and tracking. We successfully completed preliminary testing of these subsystems, while full robot integration remains pending due to the delayed arrival of the chassis.
 
-### 1.1 PAJ7620U2 Gesture Recognition
+### 1.1 PAJ7620U2 Gesture Recognition and Control
 
-We connected the PAJ7620U2 gesture recognition sensor to the microcontroller through I2C and tested gesture detection.
+We connected the PAJ7620U2 gesture recognition sensor to the microcontroller through I2C and implemented firmware for gesture recognition and command processing.
 
-The sensor successfully recognized six gestures:
+**Implementation:**
 
-- UP (`0x004`)
-- DOWN (`0x008`)
-- LEFT (`0x002`)
-- RIGHT (`0x001`)
-- FORWARD (`0x010`)
-- BACKWARD (`0x020`)
+- Connected the PAJ7620U2 sensor to the microcontroller through I2C.
+- Implemented firmware to recognize and process gesture commands.
+- Supported six gestures: UP, DOWN, LEFT, RIGHT, FORWARD, and BACKWARD.
+- Displayed detected gestures and corresponding hexadecimal codes through the Serial Monitor.
+- Completed preliminary testing of the gesture command-processing code.
 
-The detected gestures and corresponding hexadecimal codes were displayed through the Serial Monitor.
+**Testing and Results:**
 
-**Results:**
-- Successfully detected all six gesture types.
-- Verified that the microcontroller could receive and display gesture information.
-- Gesture-based motor control integration remains pending.
+- Successfully recognized all six gesture types.
+- Verified that the gesture recognition and command-processing code worked during preliminary tests.
+- Confirmed that the corresponding gesture information could be displayed through serial output.
+- Full gesture-controlled robot movement could not be tested because the chassis was not yet available.
 
 **Proof of Work:**
 
-![PAJ7620U2 Gesture Recognition](images/sprint2_gesture.jpg)
+![Gesture Recognition](images/sprint2_gesture.jpg)
 
 *Figure 9. PAJ7620U2 gesture recognition results displayed through the Serial Monitor.*
 
 ### 1.2 Raspberry Pi 5 — AI Human Detection and Tracking
 
-We developed a real-time human detection and tracking subsystem using a Raspberry Pi 5 (8 GB) and a camera.
+We developed and tested a real-time human detection and tracking subsystem using a Raspberry Pi 5 (8 GB) and a camera.
 
 **Implementation:**
 
-- Configured the camera for real-time video capture at 640 × 480 resolution.
-- Implemented human detection using YOLO11 Nano.
+- Configured the Raspberry Pi camera for real-time video capture at 640 × 480 resolution.
+- Implemented human detection using the pretrained YOLO11 Nano model.
 - Integrated ByteTrack to assign tracking IDs to detected people.
 - Implemented target direction classification: LEFT, CENTER, RIGHT, and NO PERSON.
-- Developed a Flask-based web interface for live video streaming.
-- Used VS Code port forwarding to view the camera feed on a Mac.
+- Developed a Flask-based web interface for real-time video streaming.
+- Used VS Code port forwarding to access the live camera feed from a Mac.
 
 **Testing and Results:**
 
 - Successfully detected people using YOLO11 Nano.
 - Displayed bounding boxes and confidence scores.
 - Assigned tracking IDs to detected people using ByteTrack.
-- Identified the relative target direction.
+- Identified target direction based on the detected person's position.
 - Verified the NO PERSON state when no person was detected.
-- Displayed real-time detection and tracking results through the Flask interface.
+- Successfully displayed the detection and tracking results through the Flask live video interface.
 
-In one recorded test, the system detected a person with tracking ID 1, confidence score 0.94, and direction RIGHT.
+In one recorded test, the system detected a person with tracking ID 1, a confidence score of 0.94, and direction RIGHT.
 
-The system currently performs visual detection and tracking. Integration with the main microcontroller and autonomous robot movement remains pending.
+The AI subsystem currently performs visual detection and tracking. Communication with the main microcontroller and autonomous robot movement remain future integration tasks.
 
 **Proof of Work:**
 
 ![Human Tracking](images/sprint2_tracking.jpg)
 
-*Figure 10. YOLO11 Nano and ByteTrack human tracking showing the target ID, bounding box, confidence score, and direction.*
+*Figure 10. YOLO11 Nano and ByteTrack human tracking displaying the target ID, bounding box, confidence score, and direction.*
 
 ![No Person Detection](images/sprint2_no_person.jpg)
 
-*Figure 11. Live camera interface displaying the NO PERSON state.*
+*Figure 11. Live camera interface showing the NO PERSON state.*
 
 ### 1.3 Ultrasonic Distance Sensor Testing
 
@@ -73,20 +72,21 @@ We connected an ultrasonic distance sensor to the microcontroller using a breadb
 
 **Implementation and Testing:**
 
-- Assembled the ultrasonic sensor circuit.
-- Connected the sensor to the microcontroller.
-- Conducted preliminary distance measurement tests.
+- Assembled the ultrasonic sensor circuit on a breadboard.
+- Connected the ultrasonic sensor to the microcontroller.
+- Conducted preliminary ultrasonic distance measurement tests.
 - Investigated its application for obstacle detection.
 
 **Results:**
 
-- Completed preliminary ultrasonic distance measurement testing.
-- Further quantitative testing is required to verify detection performance at 20 cm.
+- Completed the preliminary ultrasonic distance measurement test.
+- Documented the hardware testing setup.
+- Further quantitative testing is required to verify obstacle detection at the specified 20 cm distance.
 - Integration with automatic braking and rear obstacle warning remains pending.
 
 **Proof of Work:**
 
-![Ultrasonic Sensor Testing](images/sprint2_ultrasonic.jpg)
+![Ultrasonic Distance Sensor](images/sprint2_ultrasonic.jpg)
 
 *Figure 12. Ultrasonic distance sensor connected on a breadboard for preliminary distance measurement testing.*
 
@@ -102,17 +102,43 @@ The system shall integrate a PAJ7620U2 gesture recognition sensor communicating 
 
 1. Connected the PAJ7620U2 gesture sensor to the microcontroller through I2C.
 2. Performed different hand gestures in front of the sensor.
-3. Observed the corresponding outputs through the Serial Monitor.
+3. Observed the detected gesture values through the Serial Monitor.
 
 **Results:**
 
 - Successfully detected UP, DOWN, LEFT, RIGHT, FORWARD, and BACKWARD gestures.
-- Displayed the gesture names and hexadecimal values.
-- Demonstrated repeated gesture recognition.
+- Displayed the corresponding gesture names and hexadecimal codes.
+- Verified repeated gesture detection during testing.
 
 **Status: PASS — Functional Validation**
 
-The sensor successfully communicated gesture information to the microcontroller. A separate I2C logic-analyzer capture was not included in the current evidence.
+The gesture sensor successfully provided gesture information to the microcontroller through the implemented I2C interface. A separate I2C logic-analyzer capture was not included in the current evidence.
+
+**Evidence:** Figure 9.
+
+#### SRS-06 — Gesture Command Recognition and Response
+
+**Requirement:**
+
+The robot shall recognize and respond to at least four supported PAJ7620U2 gesture commands within 500 ms under specified test conditions.
+
+**Implementation:**
+
+- Completed the firmware for gesture recognition and command processing.
+- Successfully tested the gesture recognition and command-processing code.
+- Supported six gesture commands: UP, DOWN, LEFT, RIGHT, FORWARD, and BACKWARD.
+- Verified gesture recognition and corresponding command outputs through the Serial Monitor.
+
+**Results:**
+
+- The gesture recognition and command-processing code worked successfully during preliminary testing.
+- Six gesture commands were successfully recognized.
+- Full integration with the robot's motor-control system could not be tested because the chassis was not yet available.
+- The 500 ms response-time requirement has not yet been quantitatively verified.
+
+**Status: PARTIALLY VERIFIED — Code Implementation Completed**
+
+The software implementation and preliminary functional testing were successful. Full robot movement testing and response-time validation will be completed after chassis assembly and motor integration.
 
 **Evidence:** Figure 9.
 
@@ -124,9 +150,9 @@ The robot shall achieve human detection and tracking using a YOLO model.
 
 **Test Procedure:**
 
-1. Started the camera and YOLO11 Nano program on the Raspberry Pi 5.
+1. Started the camera and YOLO11 Nano detection program on the Raspberry Pi 5.
 2. Placed a person in front of the camera.
-3. Observed the bounding box, confidence score, and tracking ID.
+3. Observed the bounding box, confidence score, tracking ID, and target direction.
 4. Moved the person within the camera view to test tracking.
 5. Removed the person from the camera view to test the NO PERSON state.
 
@@ -134,14 +160,14 @@ The robot shall achieve human detection and tracking using a YOLO model.
 
 - Successfully detected a person using YOLO11 Nano.
 - Displayed the person's bounding box and confidence score.
-- Assigned a tracking ID using ByteTrack.
-- Correctly identified the target direction in the recorded test.
+- ByteTrack assigned a tracking ID to the detected person.
+- Correctly classified the target direction in the recorded test.
 - Displayed NO PERSON when no person was detected.
-- Presented the detection results through the Flask live video interface.
+- Presented detection and tracking results through the Flask live video interface.
 
 **Status: PASS — Functional Validation**
 
-The standalone AI subsystem satisfies the current SRS-08 human detection and tracking requirement. Autonomous motor control based on visual tracking remains future work.
+The standalone AI subsystem satisfies the current SRS-08 human detection and tracking requirement. Autonomous robot movement based on visual tracking has not yet been implemented.
 
 **Evidence:** Figures 10 and 11.
 
@@ -155,14 +181,19 @@ The front sensing subsystem shall detect obstacles at distances of at least 20 c
 
 - Connected an ultrasonic distance sensor to the microcontroller.
 - Performed preliminary distance measurement testing.
+- Documented the hardware test setup.
 
 **Status: IN PROGRESS**
 
-Quantitative test results demonstrating detection at 20 cm or greater have not yet been documented.
+Quantitative test results demonstrating detection at 20 cm or greater have not yet been documented. Integration with the robot's front obstacle-detection system is still pending.
 
 **Evidence:** Figure 12.
 
 ### 1.5 Challenges and Observations
+
+**Chassis Delivery Delay**
+
+The chassis was not yet available during Sprint #2. Although gesture command-processing code and individual sensor tests were completed, full motor integration and robot movement testing could not be performed.
 
 **Raspberry Pi Network Connectivity**
 
@@ -170,25 +201,27 @@ We experienced network connectivity issues when connecting the Raspberry Pi to t
 
 **Tracking ID Consistency**
 
-Tracking IDs may change when a person leaves the camera view and later re-enters. Additional target-selection and recovery logic may be needed.
+Tracking IDs may change when a person leaves the camera view and later re-enters. Additional target-selection and recovery logic may be needed for autonomous following.
 
 **System Integration**
 
-Gesture recognition, ultrasonic distance measurement, and AI-based human tracking have been tested independently. Integration with the robot's motor control system remains pending.
+Gesture recognition, ultrasonic distance measurement, and AI-based human tracking have been tested independently. Further integration is required to connect them with the robot's main motor-control system.
 
 **Communication Architecture**
 
-The project is transitioning from the originally proposed Bluetooth interface to ESP32 Wi-Fi/Blynk control. The relevant SRS/HRS requirements and system block diagram still require review and updates.
+The project is transitioning from the originally proposed Bluetooth interface to ESP32 Wi-Fi/Blynk communication. The corresponding SRS/HRS requirements and system block diagram still require review and updates.
 
 ---
 
 ## 2. Overall Status of the Project
 
-During Sprint #2, our team made progress in sensor testing and AI development.
+During Sprint #2, our team made progress in gesture recognition, ultrasonic sensing, and AI-based human detection and tracking.
 
 **Completed or Functionally Verified:**
 
-- PAJ7620U2 gesture recognition.
+- PAJ7620U2 gesture recognition through I2C.
+- Gesture command-processing firmware implementation and preliminary testing.
+- Recognition of six supported gesture commands.
 - YOLO11 Nano real-time human detection.
 - ByteTrack person tracking with target IDs.
 - LEFT/CENTER/RIGHT/NO PERSON classification.
@@ -197,19 +230,22 @@ During Sprint #2, our team made progress in sensor testing and AI development.
 
 **Previously Developed:**
 
-- ESP32 Wi-Fi/Blynk remote-command prototype from Sprint #1.
+- ESP32 Wi-Fi/Blynk remote-command reception prototype from Sprint #1.
 
 **Remaining Work:**
 
-- Integrate gesture commands with motor control.
+- Complete chassis assembly and motor integration.
+- Connect gesture commands to actual robot movement.
+- Verify gesture-command response time within 500 ms.
 - Connect Raspberry Pi AI outputs to the main microcontroller.
 - Implement autonomous human-following movement.
-- Complete motor control and chassis integration.
 - Integrate ultrasonic obstacle detection with automatic braking.
 - Test communication-loss safety mechanisms.
 - Complete additional quantitative SRS/HRS validation.
 
-The AI subsystem has progressed from initial development to working human detection and tracking. The next major milestone is to integrate these independently tested subsystems into a functional mobile robot.
+The gesture-control firmware and AI detection/tracking subsystem have been successfully developed and tested independently. However, full robot integration remains incomplete because the chassis has not yet arrived.
+
+The next major step is to integrate these subsystems into a functional mobile robot.
 
 ---
 
@@ -217,16 +253,20 @@ The AI subsystem has progressed from initial development to working human detect
 
 | Task | Assigned Member | Estimated Time | Definition of Done |
 |---|---|---|---|
-| Integrate gesture commands with motor control | Wenbo Qu / Jiahao Ren | 3–5 hours | Gesture commands successfully trigger motor control |
+| Complete chassis assembly and motor integration | Jiahao Ren / Wenhao Lai | 3–5 hours | Robot chassis assembled and basic motor movement verified |
+| Integrate gesture commands with motor control | Wenbo Qu / Jiahao Ren | 3–5 hours | Recognized gestures trigger corresponding robot movements |
+| Validate SRS-06 response time | Wenbo Qu / Jiahao Ren | 2–3 hours | Verify response to at least four gestures within 500 ms |
 | Implement Raspberry Pi-to-MCU communication | Wenhao Lai / Jiahao Ren | 3–5 hours | MCU receives and interprets AI direction commands |
-| Develop basic autonomous human following | Wenhao Lai / Jiahao Ren | 4–6 hours | Robot responds to the target's relative position |
-| Integrate ultrasonic obstacle detection | Jiahao Ren | 3–4 hours | Robot detects obstacles and performs the intended safety response |
+| Develop basic autonomous human following | Wenhao Lai / Jiahao Ren | 4–6 hours | Robot responds to the detected target's relative position |
+| Integrate ultrasonic obstacle detection | Jiahao Ren | 3–4 hours | Robot detects nearby obstacles and performs the intended safety response |
 | Complete system integration and validation | All Members | 4–6 hours | Demonstrate integrated functionality and record test evidence |
 
-*Task assignments and time estimates are preliminary and subject to team confirmation.*
+*Task assignments and estimated times are preliminary and subject to team confirmation.*
 
 ### Next Milestone
 
-Our next priority is to integrate the gesture recognition, ultrasonic sensing, Wi-Fi communication, and Raspberry Pi AI subsystems with the main motor controller.
+Our next priority is to assemble the chassis and integrate the independently tested subsystems into a functional mobile robot.
 
-We will focus on reliable robot movement, safety mechanisms, and additional SRS/HRS validation before the final demonstration.
+We will focus on connecting the gesture recognition, ultrasonic sensing, Wi-Fi communication, and Raspberry Pi AI system with the main motor controller.
+
+We will also complete additional SRS/HRS validation tests and document measured performance, integration challenges, and remaining risks before the final demonstration.
