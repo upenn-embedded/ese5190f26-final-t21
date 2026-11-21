@@ -1,4 +1,3 @@
-<img width="787" height="646" alt="Screenshot 2026-11-18 at 18 03 48" src="https://github.com/user-attachments/assets/8d53834f-199d-4a05-bd73-64bb6b221796" />
 
 # Sprint #2 — November 20, 2026
 
@@ -27,7 +26,7 @@ We connected the PAJ7620U2 gesture recognition sensor to the microcontroller thr
 
 **Proof of Work:**
 
-<img width="787" height="646" alt="Screenshot 2026-11-18 at 18 03 48" src="https://github.com/user-attachments/assets/41495874-7b86-41aa-b00f-b3b0270e549a" />
+<img width="894" height="525" alt="4b25ea8cd4cb78154a188fb94b8678e0" src="https://github.com/user-attachments/assets/dfeb86b8-2a17-4d44-b165-284c90897978" />
 
 
 *Figure 9. PAJ7620U2 gesture recognition results displayed through the Serial Monitor.*
@@ -60,11 +59,12 @@ The AI subsystem currently performs visual detection and tracking. Communication
 
 **Proof of Work:**
 
-![Human Tracking](images/sprint2_tracking.jpg)
+<img width="787" height="646" alt="Screenshot 2026-11-18 at 18 03 48" src="https://github.com/user-attachments/assets/41495874-7b86-41aa-b00f-b3b0270e549a" />
 
 *Figure 10. YOLO11 Nano and ByteTrack human tracking displaying the target ID, bounding box, confidence score, and direction.*
 
-![No Person Detection](images/sprint2_no_person.jpg)
+![Uploading Screenshot 2026-11-18 at 17.44.01.png…]()
+
 
 *Figure 11. Live camera interface showing the NO PERSON state.*
 
