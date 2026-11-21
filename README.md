@@ -154,6 +154,7 @@ The following requirements are reproduced from the **original proposal**. Numeri
 | SRS-05 | The robot shall stop automatically within 1 second after Bluetooth communication is lost during remote-control operation. |
 | SRS-06 | The robot shall recognize and respond to at least four supported PAJ7620U2 gesture commands within 500 ms under specified test conditions. |
 | SRS-07 | The robot shall prioritize safety braking over forward movement commands when an obstacle is detected within the specified safety distance. |
+| SRS-08 | The robot shall achieve the human detection and tracking using Yolo model. |
 
 ### Software Validation Plan
 
