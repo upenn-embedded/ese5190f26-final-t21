@@ -1,0 +1,14 @@
+test_keeps_current_target_when_it_is_still_visible (test_target_selection.TargetSelectionTests.test_keeps_current_target_when_it_is_still_visible) ... ok
+test_preserves_target_during_frames_without_detections (test_target_selection.TargetSelectionTests.test_preserves_target_during_frames_without_detections) ... ok
+test_reacquires_best_visible_person_when_target_disappears (test_target_selection.TargetSelectionTests.test_reacquires_best_visible_person_when_target_disappears) ... ok
+test_reacquires_person_after_empty_frames_with_a_new_tracker_id (test_target_selection.TargetSelectionTests.test_reacquires_person_after_empty_frames_with_a_new_tracker_id) ... ok
+test_selects_person_before_tracker_assigns_ids (test_target_selection.TargetSelectionTests.test_selects_person_before_tracker_assigns_ids) ... ok
+test_center_and_no_person_deactivate_both_outputs (test_tracking_io.DirectionOutputTests.test_center_and_no_person_deactivate_both_outputs) ... ok
+test_follow_output_only_drives_forward_while_person_is_visible (test_tracking_io.DirectionOutputTests.test_follow_output_only_drives_forward_while_person_is_visible) ... ok
+test_left_turn_activates_only_left_output (test_tracking_io.DirectionOutputTests.test_left_turn_activates_only_left_output) ... ok
+test_right_turn_activates_only_right_output (test_tracking_io.DirectionOutputTests.test_right_turn_activates_only_right_output) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.000s
+
+OK

@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#f4f5ef" name="theme-color"/>
+<meta content="Milk Frog is Team 21's ESE 5190 Fall 2026 gesture-controlled smart delivery robot. Explore its embedded architecture, demonstrations, and requirements validation." name="description"/>
+<title>
+   Milk Frog — ESE 5190 Final Project · Team 21
+  </title>
+<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="assets/styles.css" rel="stylesheet"/>
+<script defer="" src="assets/main.js">
+</script>
+</head>
+<body>
+<header class="header">
+<nav aria-label="Primary navigation" class="nav wrap">
+<a class="brand" href="#top">
+<span aria-hidden="true" class="brandmark">
+      ◉
+     </span>
+     milkfrog
+     <span style="color:#80b173">
+      .
+     </span>
+</a>
+<div class="nav-links" id="nav-links">
+<a href="#about">
+      Overview
+     </a>
+<a href="#architecture">
+      Architecture
+     </a>
+<a href="#features">
+      Features
+     </a>
+<a href="#demo">
+      Demo
+     </a>
+<a href="#engineering">
+      Engineering
+     </a>
+<a href="#validation">
+      Validation
+     </a>
+<a href="#reflection">
+      Reflection
+     </a>
+</div>
+<a class="nav-cta" href="https://github.com/upenn-embedded/ese5190f26-final-t21" rel="noopener noreferrer" target="_blank">
+     View repository ↗
+    </a>
+<button aria-controls="nav-links" aria-expanded="false" aria-label="Toggle navigation" class="mobile-menu" id="mobile-menu">
+     ☰
+    </button>
+</nav>
+</header>
+<main id="top">
+<section class="hero">
+<div class="wrap hero-grid">
+<div>
+<div class="eyebrow">
+       University of Pennsylvania · ESE 5190 · Fall 2026
+      </div>
+<h1>
+       milk
+       <br/>
+       frog
+       <span>
+        .
+       </span>
+</h1>
+<div class="hero-subtitle">
+       A small robot. Two ways to drive. One rule: safety first.
+      </div>
+<p class="lead">
+       A four-wheel intelligent mobile robot controlled by hand gestures or a phone, combining ESP-NOW, Blynk Wi-Fi, embedded sensing, and obstacle-aware motion control.
+      </p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="#architecture">
+        Explore the system
+        <span aria-hidden="true">
+         ↗
+        </span>
+</a>
+<a class="btn btn-ghost" href="#video">
+        Watch final demo ↓
+       </a>
+</div>
+<div class="hero-facts">
+<span>
+<i class="dot">
+</i>
+        Team 21 — Milk Frog
+       </span>
+<span>
+<i class="dot">
+</i>
+        Four-wheel prototype
+       </span>
+<span>
+<i class="dot">
+</i>
+        Fall 2026
+       </span>
+</div>
+</div>
+<div class="hero-img-shell">
+<img alt="Team 21 four-wheel robot from the side, with Raspberry Pi, microcontroller, front-mounted camera, ultrasonic sensor and remote gesture-controller boards" fetchpriority="high" src="assets/hero_robot.webp"/>
+<span class="overlay-sticker">
+       BUILT TO EXPLORE ✦
+      </span>
+<div class="photo-note">
+<span>
+        Team 21 prototype
+       </span>
+<span>
+        FINAL / 2026
+       </span>
+</div>
+</div>
+</div>
+</section>
+<section class="stats">
+<div class="wrap">
+<div class="stat-band">
+<div class="stat">
+<strong>
+        02
+       </strong>
+<small>
+        remote command sources
+       </small>
+</div>
+<div class="stat">
+<strong>
+        04
+       </strong>
+<small>
+        computing/controller boards
+       </small>
+</div>
+<div class="stat">
+<strong>
+        01
+       </strong>
+<small>
+        safety-priority policy
+       </small>
+</div>
+</div>
+</div>
+</section>
+<section class="section section-alt" id="about">
+<div class="wrap">
+<div class="section-head">
+<div>
+<div class="kicker">
+        01 / The idea
+       </div>
+<h2>
+        Built around interaction and safe movement.
+       </h2>
+</div>
+<div class="section-intro">
+<p>
+        Milk Frog explores how multiple embedded devices coordinate to interpret user input, move a vehicle, and respond to the physical environment.
+       </p>
+</div>
+</div>
+<div class="story-grid">
+<article class="card">
+<span class="num">
+        WHY THIS PROJECT
+       </span>
+<h3>
+        More than a remote-controlled car.
+       </h3>
+<p>
+        Milk Frog is a four-wheel embedded robot that combines hand gestures, smartphone commands, and safety-priority motor control. The physical prototype integrates two ESP32 devices, an ATmega328PB and Raspberry Pi hardware alongside ultrasonic and analog pressure sensing.
+       </p>
+<p>
+        The final demonstration includes Blynk phone driving, gesture control, sensor and LED behavior, mode switching, and computer-vision following footage. The video does not by itself establish numeric response times or detection rates.
+       </p>
+</article>
+<article class="card story-secondary">
+<span class="num">
+        PROTOTYPING JOURNEY
+       </span>
+<blockquote>
+        We changed the hardware plan, not the goal: make the robot interactive and safer to operate.
+       </blockquote>
+<div class="mini-note">
+        Original proposal: three-wheel chassis + Bluetooth → Updated prototype: four-wheel laboratory vehicle + Wi-Fi / ESP-NOW
+       </div>
+</article>
+</div>
+</div>
+</section>
+<section class="section" id="architecture">
+<div class="wrap">
+<div class="section-head">
+<div>
+<div class="kicker">
+        02 / System design
+       </div>
+<h2>
+        One robot, several controllers.
+       </h2>
+</div>
+<div class="section-intro">
+<p>
+        Gesture, phone, distance, and pressure inputs meet at a system that prioritizes safe drive decisions. This diagram represents the team-documented architecture; exact electrical pin mappings are not specified here.
+       </p>
+</div>
+</div>
+<div class="arch">
+<div class="arch-head">
+<h3>
+        System architecture
+       </h3>
+<span class="micro-label">
+        Control paths · Four-wheel MVP
+       </span>
+</div>
+<div class="arch-viewport">
+<svg aria-labelledby="diagramTitle diagramDesc" role="img" viewbox="0 0 1020 535" xmlns="http://www.w3.org/2000/svg">
+<title id="diagramTitle">
+         Milk Frog high-level architecture
+        </title>
+<desc id="diagramDesc">
+         Gesture sensor connects via I2C to ESP32 number one, then ESP-NOW to ESP32 number two. Phone connects via Wi-Fi to ESP32 number two. ESP32 number two sends wired signals to ATmega328PB. Ultrasonic and pressure sensors also connect to ATmega. ATmega controls vehicle motion via onboard electronics and Raspberry Pi interface.
+        </desc>
+<defs>
+<marker id="arr" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="7" refy="4" viewbox="0 0 8 8">
+<path d="M0 0 L8 4 L0 8Z" fill="#c5eaa5">
+</path>
+</marker>
+<marker id="arrOrange" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="7" refy="4" viewbox="0 0 8 8">
+<path d="M0 0 L8 4 L0 8Z" fill="#f2c782">
+</path>
+</marker>
+<style>
+          .node{fill:#234d41;stroke:#5f8a71;stroke-width:1.2}.pNode{fill:#f0f7e8;stroke:#cfe6c5}.nodeText{fill:#f3f8f1;font-family:Arial,sans-serif;font-weight:700;font-size:17px}.darkText{fill:#1d4d36;font-family:Arial,sans-serif;font-weight:700;font-size:17px}.tiny{fill:#a9d0b7;font-family:Arial,sans-serif;font-size:12px}.sub{fill:#aecabd;font-family:Arial,sans-serif;font-size:12px}.ln{fill:none;stroke:#c5eaa5;stroke-width:2.5;marker-end:url(#arr)}.lnO{fill:none;stroke:#f2c782;stroke-width:2.5;marker-end:url(#arrOrange)}.proto{font-size:11px;fill:#f6d59d;font-family:Arial,sans-serif}
+         </style>
+</defs>
+<rect fill="none" height="510" rx="15" stroke="#6d9682" stroke-dasharray="7 7" stroke-width="1.3" width="375" x="6" y="7">
+</rect>
+<rect fill="none" height="510" rx="15" stroke="#6d9682" stroke-dasharray="7 7" stroke-width="1.3" width="613" x="401" y="7">
+</rect>
+<text class="tiny" x="24" y="29">
+         OFF-BOARD INPUT
+        </text>
+<text class="tiny" x="421" y="29">
+         ONBOARD CONTROL AND SENSING
+        </text>
+<rect class="node" height="70" rx="12" width="150" x="25" y="65">
+</rect>
+<text class="nodeText" text-anchor="middle" x="100" y="96">
+         PAJ7620U2
+        </text>
+<text class="sub" text-anchor="middle" x="100" y="116">
+         Hand gestures
+        </text>
+<path class="ln" d="M175 100 H214">
+</path>
+<text class="proto" text-anchor="middle" x="194" y="91">
+         I2C
+        </text>
+<rect class="node" height="70" rx="12" width="149" x="214" y="65">
+</rect>
+<text class="nodeText" text-anchor="middle" x="289" y="95">
+         ESP32 #1
+        </text>
+<text class="sub" text-anchor="middle" x="289" y="115">
+         Gesture sender
+        </text>
+<rect class="node" height="70" rx="12" width="170" x="25" y="262">
+</rect>
+<text class="nodeText" text-anchor="middle" x="110" y="292">
+         Smartphone
+        </text>
+<text class="sub" text-anchor="middle" x="110" y="312">
+         Blynk via Wi-Fi
+        </text>
+<rect class="pNode" height="83" rx="12" width="165" x="425" y="155">
+</rect>
+<text class="darkText" text-anchor="middle" x="507" y="188">
+         ESP32 #2
+        </text>
+<text style="fill:#53715e;font:12px Arial" text-anchor="middle" x="507" y="211">
+         Command receiver
+        </text>
+<path class="lnO" d="M363 99 H390 V183 H425">
+</path>
+<text class="proto" text-anchor="middle" x="391" y="87">
+         ESP-NOW
+        </text>
+<path class="lnO" d="M195 297 H387 V209 H425">
+</path>
+<text class="proto" text-anchor="middle" x="277" y="287">
+         Wi-Fi
+        </text>
+<rect class="pNode" height="83" rx="12" width="172" x="671" y="155">
+</rect>
+<text class="darkText" text-anchor="middle" x="757" y="188">
+         ATmega328PB
+        </text>
+<text style="fill:#53715e;font:12px Arial" text-anchor="middle" x="757" y="211">
+         Safety + mode logic
+        </text>
+<path class="ln" d="M590 195 H671">
+</path>
+<text class="proto" text-anchor="middle" x="630" y="183">
+         GPIO
+        </text>
+<rect class="node" height="70" rx="12" width="155" x="425" y="306">
+</rect>
+<text class="nodeText" text-anchor="middle" x="502" y="337">
+         Ultrasonic
+        </text>
+<text class="sub" text-anchor="middle" x="502" y="357">
+         Front obstacle
+        </text>
+<path class="ln" d="M580 342 H632 V238 H706">
+</path>
+<text class="proto" x="625" y="294">
+         pulse
+        </text>
+<rect class="node" height="70" rx="12" width="155" x="425" y="418">
+</rect>
+<text class="nodeText" text-anchor="middle" x="502" y="449">
+         Pressure FSR
+        </text>
+<text class="sub" text-anchor="middle" x="502" y="469">
+         Analog sensing
+        </text>
+<path class="ln" d="M580 453 H651 V254 H725 V238">
+</path>
+<text class="proto" x="654" y="418">
+         ADC
+        </text>
+<rect class="node" height="62" rx="12" width="122" x="878" y="70">
+</rect>
+<text class="nodeText" text-anchor="middle" x="939" y="96">
+         Raspberry
+        </text>
+<text class="sub" text-anchor="middle" x="939" y="116">
+         Pi 5 vision
+        </text>
+<rect class="node" height="75" rx="12" width="126" x="872" y="315">
+</rect>
+<text class="nodeText" text-anchor="middle" x="935" y="346">
+         Drive system
+        </text>
+<text class="sub" text-anchor="middle" x="935" y="367">
+         Four-wheel base
+        </text>
+<path class="ln" d="M843 197 H935 V315">
+</path>
+<text class="proto" text-anchor="middle" x="935" y="258">
+         control path
+        </text>
+<path d="M938 132 V174 H846" fill="none" stroke="#8aafb0" stroke-dasharray="5 5" stroke-width="1.8">
+</path>
+<text style="font:10px Arial;fill:#a6c5c1" text-anchor="middle" x="900" y="149">
+         vision input*
+        </text>
+<text style="font:11px Arial;fill:#9ec0af" x="428" y="500">
+         * Vision-based driving remains separately developed / not fully validated here.
+        </text>
+</svg>
+</div>
+<p class="arch-bottom">
+       This is a logical block diagram, not a wiring diagram. The latest AVR code includes a manual/automatic mode switch, ultrasound-based forward inhibition, ADC thresholding for a pressure indicator, and a drive API; the exact final vehicle-link hardware should be cross-checked against the assembled prototype.
+      </p>
+<div class="legend">
+<span>
+<i class="wire">
+</i>
+        wired / sensing
+       </span>
+<span>
+<i class="control">
+</i>
+        wireless command
+       </span>
+<span>
+<i class="sensor">
+</i>
+        experimental vision path
+       </span>
+</div>
+</div>
+<div class="architecture-notes">
+<article>
+<span class="micro-label">
+        USER INPUT
+       </span>
+<h3>
+        Phone + gesture
+       </h3>
+<p>
+        The Blynk dashboard and off-board PAJ7620U2 remote provide two independent ways to send directional requests.
+       </p>
+</article>
+<article>
+<span class="micro-label">
+        CENTRAL SAFETY
+       </span>
+<h3>
+        ATmega328PB
+       </h3>
+<p>
+        The microcontroller samples proximity and pressure inputs, manages forward/brake/reverse state transitions and arbitrates manual/automatic control.
+       </p>
+</article>
+<article>
+<span class="micro-label">
+        VISION MODULE
+       </span>
+<h3>
+        Raspberry Pi 5
+       </h3>
+<p>
+        The final footage introduces a person-tracking interface and following mode. Closed-loop accuracy and robustness have not been quantified in the supplied measurements.
+       </p>
+</article>
+</div>
+</div>
+</section>
+<section class="section section-alt" id="features">
+<div class="wrap">
+<div class="section-head">
+<div>
+<div class="kicker">
+        03 / What it does
+       </div>
+<h2>
+        Interaction in four parts.
+       </h2>
+</div>
+<div class="section-intro">
+<p>
+        The features below deliberately separate what the MVP showed from what the most recent source code implements.
+       </p>
+</div>
+</div>
+<div class="feature-grid">
+<article class="feature">
+<div class="feature-ico">
+        ☝
+       </div>
+<h3>
+        Hand gesture control
+       </h3>
+<p>
+        PAJ7620U2 recognizes directional gestures; ESP32 #1 sends short control requests to the robot over ESP-NOW. The final film shows a repeated backward-gesture attempt.
+       </p>
+<span class="state">
+        MVP demonstrated
+       </span>
+</article>
+<article class="feature">
+<div class="feature-ico">
+        ⌁
+       </div>
+<h3>
+        Phone control
+       </h3>
+<p>
+        A Blynk phone dashboard sends Wi-Fi movement requests. The final film documents manual driving and control transitions.
+       </p>
+<span class="state">
+        MVP demonstrated
+       </span>
+</article>
+<article class="feature">
+<div class="feature-ico">
+        ⛨
+       </div>
+<h3>
+        Obstacle priority
+       </h3>
+<p>
+        The ATmega328PB reads an ultrasonic echo and suppresses requested forward motion near a detected obstacle. A red LED reports the distance alert.
+       </p>
+<span class="state">
+        MVP demonstrated
+       </span>
+</article>
+<article class="feature">
+<div class="feature-ico">
+        ◍
+       </div>
+<h3>
+        Pressure indicator
+       </h3>
+<p>
+        ATmega328PB ADC0 reads the analog pressure input and activates the blue LED when the reading reaches a firmware threshold of 500 (ADC counts).
+       </p>
+<span class="state partial">
+        Code implemented
+       </span>
+</article>
+</div>
+</div>
+</section>
+<section class="section" id="demo">
+<div class="wrap">
+<div class="section-head">
+<div>
+<div class="kicker">
+        04 / Prototype gallery
+       </div>
+<h2>
+        From bench wiring to a moving robot.
+       </h2>
+</div>
+<div class="section-intro">
+<p>
+        Actual prototype photos and Blynk screenshot from the team's four-wheel MVP report. Select any image to enlarge it.
+       </p>
+</div>
+</div>
+<div class="gallery">
+<figure class="gallery-item large">
+<img alt="Four-wheel smart robot prototype with exposed electronics next to a plush mascot" loading="lazy" src="assets/hero_robot.webp"/>
+<figcaption>
+        Assembled four-wheel prototype
+       </figcaption>
+</figure>
+<figure class="gallery-item">
+<img alt="Hand-held gesture sensor and ESP32 remote on floor beside robot" loading="lazy" src="assets/gesture_setup.webp"/>
+<figcaption>
+        Gesture controller assembly
+       </figcaption>
+</figure>
+<figure class="gallery-item blynk">
+<img alt="Blynk app with UP, LEFT, RIGHT and DOWN buttons" loading="lazy" src="assets/blynk_app.webp"/>
+<figcaption>
+        Blynk phone interface
+       </figcaption>
+</figure>
+<figure class="gallery-item">
+<img alt="Four-wheel robot with ultrasonic sensor and exposed breadboard wiring" loading="lazy" src="assets/robot_build.webp"/>
+<figcaption>
+        Robot electronics and front sensor
+       </figcaption>
+</figure>
+</div>
+<p class="media-disclaimer">
+      All images show Team 21 project hardware and demonstrations. Newer photographs below show the final four-wheel assembly from three angles.
+     </p>
+<div class="new-gallery-block">
+<div class="new-gallery-title">
+<div>
+<span class="num">
+         FINAL BUILD · PHOTOGRAPHIC RECORD
+        </span>
+<h3>
+         The assembled prototype, from three angles.
+        </h3>
+</div>
+<span class="microcopy">
+        Side / front / top
+       </span>
+</div>
+<div class="assembly-gallery">
+<figure class="gallery-item assembly-item">
+<img alt="Side view of the final four-wheel robot with main and remote electronics" loading="lazy" src="assets/final_angle_side.webp"/>
+<figcaption>
+         01 · Side view — embedded stack and wheels
+        </figcaption>
+</figure>
+<figure class="gallery-item assembly-item">
+<img alt="Front view of final robot with camera and ultrasonic modules" loading="lazy" src="assets/final_angle_front.webp"/>
+<figcaption>
+         02 · Front view — camera and obstacle sensing
+        </figcaption>
+</figure>
+<figure class="gallery-item assembly-item">
+<img alt="Top view of final robot showing circuit boards and wiring" loading="lazy" src="assets/final_angle_top.webp"/>
+<figcaption>
+         03 · Top view — controller and wiring layout
+        </figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section class="section section-alt" id="video">
+<div class="wrap">
+<div class="section-head">
+<div>
+<div class="kicker">
+        05 / Final demonstration
+       </div>
+<h2>
+        Show it in motion.
+       </h2>
+</div>
+<div class="section-intro">
+<p>
+        This 2:41 film follows our team introduction, Blynk phone control, gesture control, the pressure and ultrasonic sensors, mode switching, and person-following/vision demonstrations. English captions are included in the footage. The film records the prototype, not a substitute for quantitative SRS/HRS results.
+       </p>
+</div>
+</div>
+<div class="video-layout video-only">
+<div class="video-box" id="video-container">
+<video aria-label="Milk Frog final demonstration video, 2 minutes 41 seconds, English captions included" controls="" playsinline="" poster="assets/final_angle_front.webp" preload="metadata" style="display:block;width:100%;height:100%;min-height:260px;max-height:580px;object-fit:contain;background:#101916;border-radius:18px">
+<source src="assets/milkfrog_final_demo_web.mp4" type="video/mp4"/>
+        Your browser does not support HTML5 video.
+       </video>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="engineering">
+<div class="wrap">
+<div class="section-head">
+<div>
+<div class="kicker">
+        06 / Inside the firmware
+       </div>
+<h2>
+        Embedded logic behind the behavior.
+       </h2>
+</div>
+<div class="section-intro">
+<p>
+        These implementation notes reference the supplied December 4 ATmega source and previously documented ESP32 firmware. Configuration values are not measurements.
+       </p>
+</div>
+</div>
+<div class="engineering">
+<div class="stack">
+<div class="stack-row">
+<strong>
+         I2C
+        </strong>
+<p>
+         The gesture module communicates with ESP32 #1 via I2C; the latest AVR code also calls a vehicle drive API using I2C return codes.
+        </p>
+</div>
+<div class="stack-row">
+<strong>
+         ESP-NOW
+        </strong>
+<p>
+         ESP32 #1 sends compact gesture commands to ESP32 #2. The documented receiver code includes a 1000 ms inactivity timeout.
+        </p>
+</div>
+<div class="stack-row">
+<strong>
+         Timer / ISR
+        </strong>
+<p>
+         An ATmega Timer0 compare interrupt maintains a millisecond counter; a pin-change interrupt captures ultrasonic echo transitions using Timer1.
+        </p>
+</div>
+<div class="stack-row">
+<strong>
+         ADC / LEDs
+        </strong>
+<p>
+         ADC0 on PC0 samples the pressure sensor. The source controls a red LED for front-distance alarm and a blue LED for pressure thresholding.
+        </p>
+</div>
+<div class="stack-row">
+<strong>
+         State machine
+        </strong>
+<p>
+         Manual and auto modes are selected with a board button. Forward motion, braking, a neutral wait, and reverse are managed through explicit vehicle states.
+        </p>
+</div>
+<div class="stack-row">
+<strong>
+         Button / modes
+        </strong>
+<p>
+         The board button on PB7 toggles manual and automatic input selection. The film introduces the mode change before the person-following demonstration.
+        </p>
+</div>
+</div>
+<div class="code-panel">
+<div class="code-header">
+<span>
+         AVR firmware / Dec 4 source
+        </span>
+<span class="window-dots">
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+</span>
+</div>
+<pre><span class="code-text-accent">#define</span> CONTROL_PERIOD     10UL
+<span class="code-text-accent">#define</span> DISTANCE_THRESHOLD 40.0f
+<span class="code-text-accent">#define</span> PRESSURE_THRESHOLD 500
+
+<span class="code-text-accent">// Forward safety override</span>
+if (distance_valid &amp;&amp;
+    distance_cm &lt;= DISTANCE_THRESHOLD)
+{
+    forward = 0;
+}
+
+<span class="code-text-accent">// ADC threshold indication</span>
+uint8_t pressure_alarm =
+    (ADC_Read() &gt;= PRESSURE_THRESHOLD);</pre>
+<div class="code-note">
+        Values are firmware constants, not measured stopping distance, response time, or ADC calibration data. The source uses a 10 ms control-update target and a 40 cm safety threshold, which differ from parts of the original proposal.
+       </div>
+</div>
+</div>
+</div>
+</section>
+<section class="section section-alt" id="validation">
+<div class="wrap">
+<div class="section-head">
+<div>
+<div class="kicker">
+        07 / Requirement traceability
+       </div>
+<h2>
+        Trace the requirements. Report the evidence.
+       </h2>
+</div>
+<div class="section-intro">
+<p>
+        We compare our original proposal with the four-wheel Wi-Fi/ESP-NOW prototype. Demonstration video and source code are qualitative evidence; unmeasured timing or distance claims remain unverified.
+       </p>
+</div>
+</div>
+<p class="validation-notice">Validation is based on retained Sprint/MVP records, final demonstration footage, firmware inspection and a fresh run of the repository’s Python unit tests. Recorded observations are distinguished from configured values. Missing physical measurements are reported as limitations; the original requirement IDs and targets are retained.</p>
+<div aria-label="Requirement type" class="tabbar" role="tablist">
+<button aria-controls="srs" aria-selected="true" class="tab" data-tab="srs" id="srs-tab" role="tab">
+       Software requirements · SRS
+      </button>
+<button aria-controls="hrs" aria-selected="false" class="tab" data-tab="hrs" id="hrs-tab" role="tab">
+       Hardware requirements · HRS
+      </button>
+</div>
+<div aria-labelledby="srs-tab" class="req-panel" id="srs" role="tabpanel">
+<div class="table-scroller">
+<table class="req-table">
+<thead>
+<tr>
+<th>
+           ID
+          </th>
+<th>
+           Requirement / original target
+          </th>
+<th>
+           Current evidence
+          </th>
+<th>
+           Status
+          </th>
+</tr>
+</thead>
+<tbody><tr><td>SRS-01</td><td>Five movement commands: forward, backward, left, right, stop.</td><td>Phone and gesture drive demonstration; 5 command types implemented. Reverse gesture required a repeat; no complete trial count.</td><td><span class="state partial">Partial</span></td></tr><tr><td>SRS-02</td><td>Stop within 300 ms for a front obstacle closer than 20 cm.</td><td>Obstacle insertion during forward driving produced a stop. Firmware uses a 40 cm threshold, 60 ms sensing period and 200 ms brake command. Physical stop latency not recorded.</td><td><span class="state partial">Partial</span></td></tr><tr><td>SRS-03</td><td>Rear warning within 300 ms for an obstacle closer than 20 cm.</td><td>Rear warning not demonstrated in the final scope.</td><td><span class="state missing">Not demonstrated</span></td></tr><tr><td>SRS-04</td><td>Bluetooth command response within 200 ms.</td><td>Blynk Wi-Fi and ESP-NOW replace Bluetooth. Demonstrated remote movement; latency not measured.</td><td><span class="state changed">Revised design</span></td></tr><tr><td>SRS-05</td><td>Stop within 1 s after Bluetooth link loss.</td><td>ESP-NOW receiver implements a 1000 ms inactivity timeout; vehicle-level link-loss behavior not tested in retained records.</td><td><span class="state partial">Code evidence</span></td></tr><tr><td>SRS-06</td><td>At least 4 supported gestures with response within 500 ms.</td><td>Sprint 2 serial-monitor test recognized 6 gesture types (UP, DOWN, LEFT, RIGHT, FORWARD, BACKWARD); final sender maps 5 gesture types to motion/stop. End-to-end 500 ms target unverified.</td><td><span class="state partial">Partial</span></td></tr><tr><td>SRS-07</td><td>Safety braking takes priority over forward commands.</td><td>MVP obstacle test blocked forward commands from 2 control sources: Blynk and gesture remote. Final firmware uses a 40 cm threshold.</td><td><span class="state pass">Functional pass</span></td></tr><tr><td>SRS-08</td><td>YOLO-based human detection and tracking.</td><td>Sprint 2 recorded tracking ID 1, confidence 0.94, direction RIGHT; NO PERSON also demonstrated. Re-run of target-selection and GPIO-output unit tests: 9/9 passed (5 + 4). Not a tracking accuracy measurement.</td><td><span class="state pass">Validated subsystem</span></td></tr></tbody>
+</table>
+</div>
+</div>
+<div aria-labelledby="hrs-tab" class="req-panel table-hidden" id="hrs" role="tabpanel">
+<div class="table-scroller">
+<table class="req-table">
+<thead>
+<tr>
+<th>
+           ID
+          </th>
+<th>
+           Requirement / original target
+          </th>
+<th>
+           Current evidence
+          </th>
+<th>
+           Status
+          </th>
+</tr>
+</thead>
+<tbody><tr><td>HRS-01</td><td>Two independently driven DC motors and one passive caster.</td><td>Four-wheel chassis replaced original three-wheel layout; vehicle movement demonstrated. Original drive topology not retained.</td><td><span class="state changed">Revised design</span></td></tr><tr><td>HRS-02</td><td>Front obstacle detection at distances of at least 20 cm.</td><td>Front ultrasonic sensor integrated and obstacle stop demonstrated. Firmware threshold 40 cm; calibrated detection range not recorded.</td><td><span class="state partial">Partial</span></td></tr><tr><td>HRS-03</td><td>Rear obstacle detection at distances of at least 20 cm.</td><td>No rear sensing validation in retained final records.</td><td><span class="state missing">Not demonstrated</span></td></tr><tr><td>HRS-04</td><td>At least one analog sensor sampled by MCU ADC.</td><td>Pressure sensor sampled through ADC0/PC0 (10-bit ADC); threshold 500 counts drives blue LED. Final video shows pressure indication; raw ADC samples not retained.</td><td><span class="state pass">Functional pass</span></td></tr><tr><td>HRS-05</td><td>PAJ7620U2 gesture sensor integrated through I2C.</td><td>Sprint 2 connected sensor over I2C and recorded 6 recognized gesture types with serial output; final remote uses configured 100 kHz I2C.</td><td><span class="state pass">Functional pass</span></td></tr><tr><td>HRS-06</td><td>Bluetooth module exchanges movement commands with MCU.</td><td>Two ESP32 boards provide Blynk Wi-Fi and ESP-NOW command transport instead of Bluetooth.</td><td><span class="state changed">Revised design</span></td></tr><tr><td>HRS-07</td><td>Independent control of two motors and a buzzer.</td><td>Vehicle drive and LEDs demonstrated; independent motor channel and buzzer validation not retained.</td><td><span class="state partial">Partial</span></td></tr></tbody>
+</table>
+</div>
+</div>
+<p class="note">
+      Status descriptions are deliberately conservative. The page does not claim quantified pass results where no measurements were supplied.
+     </p>
+<div class="evidence-layout" id="test-methods"><div class="evidence-heading"><div class="kicker">Validation evidence</div><h3>Six requirement case studies</h3><p>Test procedure, retained results and supporting evidence.</p></div><div class="evidence-grid"><article class="evidence-card"><span>SRS-06</span><h4>Gesture recognition</h4><a href="evidence/mvp_gesture.webp"><img alt="Gesture recognition evidence" loading="lazy" src="evidence/mvp_gesture.webp" style="width:100%;height:170px;object-fit:contain;border-radius:8px;background:#e8ece8"/></a><dl><dt>Test method</dt><dd>Perform supported gestures and observe serial output; demonstrate remote motion.</dd><dt>Result</dt><dd>6 distinct gesture types recognized in Sprint 2; 500 ms response not measured.</dd><dt>Evidence</dt><dd><a href="https://github.com/user-attachments/assets/dfeb86b8-2a17-4d44-b165-284c90897978">Original Sprint capture ↗</a> · <a href="#video">Final demo ↗</a></dd></dl></article><article class="evidence-card"><span>SRS-07</span><h4>Safety arbitration</h4><a href="evidence/mvp_obstacle.webp"><img alt="Safety arbitration evidence" loading="lazy" src="evidence/mvp_obstacle.webp" style="width:100%;height:170px;object-fit:contain;border-radius:8px;background:#e8ece8"/></a><dl><dt>Test method</dt><dd>Place an obstacle in front of the robot; request forward motion from each remote input.</dd><dt>Result</dt><dd>2 command sources blocked in documented MVP demonstration; stopping latency not recorded.</dd><dt>Evidence</dt><dd><a href="#video">Final demo ↗</a></dd></dl></article><article class="evidence-card"><span>SRS-08</span><h4>Vision and tracking</h4><a href="evidence/detected.webp"><img alt="Vision and tracking evidence" loading="lazy" src="evidence/detected.webp" style="width:100%;height:170px;object-fit:contain;border-radius:8px;background:#e8ece8"/></a><dl><dt>Test method</dt><dd>Move a person into and out of the camera view; re-run pure Python tests.</dd><dt>Result</dt><dd>Recorded confidence 0.94 (one detection); 9/9 unit tests passed.</dd><dt>Evidence</dt><dd><a href="https://github.com/user-attachments/assets/41495874-7b86-41aa-b00f-b3b0270e549a">Original Sprint capture ↗</a> · <a href="evidence/unit_tests.txt">Unit test log ↗</a> · <a href="#video">Final demo ↗</a></dd></dl></article><article class="evidence-card"><span>HRS-02</span><h4>Front ultrasonic sensing</h4><a href="evidence/four_wheel_robot_ultrasonic.webp"><img alt="Front ultrasonic sensing evidence" loading="lazy" src="evidence/four_wheel_robot_ultrasonic.webp" style="width:100%;height:170px;object-fit:contain;border-radius:8px;background:#e8ece8"/></a><dl><dt>Test method</dt><dd>Place an obstacle in front of the installed sensor during forward motion.</dd><dt>Result</dt><dd>Functional stop observed; 40 cm configured threshold, not a measured range.</dd><dt>Evidence</dt><dd><a href="#video">Final demo ↗</a></dd></dl></article><article class="evidence-card"><span>HRS-04</span><h4>Analog pressure sensing</h4><a href="assets/robot_build.webp"><img alt="Analog pressure sensing evidence" loading="lazy" src="assets/robot_build.webp" style="width:100%;height:170px;object-fit:contain;border-radius:8px;background:#e8ece8"/></a><dl><dt>Test method</dt><dd>Apply pressure and observe blue LED in final demonstration; inspect ADC path.</dd><dt>Result</dt><dd>1 analog input, 10-bit ADC, 500-count configured threshold; raw readings unavailable.</dd><dt>Evidence</dt><dd><a href="#video">Final demo ↗</a></dd></dl></article><article class="evidence-card"><span>HRS-05</span><h4>I2C gesture peripheral</h4><a href="evidence/gesture_remote_closeup.webp"><img alt="I2C gesture peripheral evidence" loading="lazy" src="evidence/gesture_remote_closeup.webp" style="width:100%;height:170px;object-fit:contain;border-radius:8px;background:#e8ece8"/></a><dl><dt>Test method</dt><dd>Connect sensor over I2C and observe serial output for distinct gestures.</dd><dt>Result</dt><dd>6 gesture types recognized; bus waveform not captured.</dd><dt>Evidence</dt><dd><a href="https://github.com/user-attachments/assets/dfeb86b8-2a17-4d44-b165-284c90897978">Original Sprint capture ↗</a> · <a href="#video">Final demo ↗</a></dd></dl></article></div></div>
+</div>
+</section>
+<section class="section" id="reflection">
+<div class="wrap">
+<div class="section-head">
+<div>
+<div class="kicker">
+        08 / Lessons &amp; next steps
+       </div>
+<h2>
+        A working prototype. A clear next iteration.
+       </h2>
+</div>
+<div class="section-intro">
+<p>
+        The most important lessons were in hardware/software integration, communication across boards, safety arbitration, and adapting an ambitious design to real constraints.
+       </p>
+</div>
+</div>
+<div class="reflection">
+<article class="card">
+<span class="num">
+        WHAT WENT WELL
+       </span>
+<h3>
+        Two ways to interact.
+       </h3>
+<p>
+        Phone and gesture command paths were incorporated into the physical vehicle. Front obstacle intervention showed why safety should be evaluated separately from the user interface.
+       </p>
+</article>
+<article class="card">
+<span class="num">
+        WHAT CHANGED
+       </span>
+<h3>
+        We adapted the architecture.
+       </h3>
+<p>
+        The chassis changed from three wheels to four, and the wireless plan changed from Bluetooth to Wi-Fi/ESP-NOW. That made requirement traceability especially important.
+       </p>
+</article>
+<article class="card">
+<span class="num">
+        WHAT COMES NEXT
+       </span>
+<h3>
+        Measure, secure, and validate.
+       </h3>
+<p>
+        Document stopping time and range, verify pressure-sensor behavior, perform link-loss tests, secure wiring, and only then integrate the vision pipeline into autonomous drive control.
+       </p>
+</article>
+</div>
+<div class="reflect-expanded">
+<article>
+<h3>
+        What we learned
+       </h3>
+<p>
+        Multi-controller robotics requires clear command boundaries and a safety policy that remains effective regardless of the current remote input. Combining ESP-NOW, Wi-Fi, analog sensing and vision also creates timing and debugging challenges.
+       </p>
+</article>
+<article>
+<h3>
+        Challenges and mistakes
+       </h3>
+<p>
+        Our hardware changed from a proposed three-wheel base to a four-wheel platform, and our wireless plan shifted away from Bluetooth. Gesture testing revealed imperfect reverse-command behavior on the first attempt; repeating and observing the actual car response mattered more than assuming that the recognition label guaranteed motion.
+       </p>
+</article>
+<article>
+<h3>
+        What we are proud of
+       </h3>
+<p>
+        The system brought together phone and gesture interaction, front safety sensing, an ADC-driven pressure indicator, and a visual following demonstration in a single assembled vehicle. The process created a practical debugging workflow across multiple embedded platforms.
+       </p>
+</article>
+<article>
+<h3>
+        What comes next
+       </h3>
+<p>
+        Record quantitative timing and accuracy data, improve wiring and mounting, test the communication-loss behavior, evaluate repeated obstacle-stop cycles, and measure person-following reliability. Future revisions should update the requirements to match the delivered hardware and communication stack.
+       </p>
+</article>
+</div>
+</div>
+</section>
+<section class="section" id="libraries"><div class="wrap"><div class="section-head"><div><div class="kicker">09 / Engineering appendix</div><h2>External libraries and interfaces</h2></div></div><div class="section-intro"><p>Blynk / WiFi / WiFiClient: the phone dashboard sends virtual-pin events through Blynk over Wi-Fi; the receiver callbacks convert these events to command states. The library handles network connection and event dispatch.</p><p>ESP-NOW / ESP Wi-Fi / FreeRTOS queue: the sender transmits short command messages to a configured peer over the 2.4 GHz Wi-Fi radio. Receive callbacks enqueue commands for processing outside the callback. The receiver uses an inactivity timeout for gesture commands.</p><p>Wire / DFRobot_PAJ7620U2: Wire implements I2C transactions; the sensor library initializes sensor registers and reads gesture flags, which the sender maps to movement commands. The sender configures a 100 kHz bus.</p><p>Picamera2 / libcamera / OpenCV: camera frames are acquired through the camera pipeline, processed and encoded for streaming. Ultralytics YOLO11 Nano / ByteTrack detect people and associate detections across frames using tracking IDs. The project’s target-selection and direction-output modules convert tracking results into control states. gpiozero drives GPIO outputs; Flask serves the live camera stream.</p><p>The ATmega328PB application uses register-level C for ADC sampling, timer/interrupt-based ultrasonic sensing, LED feedback and motion arbitration. External library internals were not independently audited; the explanations describe how the project uses them.</p></div></div></section></main>
+<footer class="footer">
+<div class="wrap">
+<div class="footer-grid">
+<div>
+<span class="tag">
+       ESE 5190 · Smart Devices
+      </span>
+<h3>
+       Milk Frog.
+       <br/>
+       Built by Team 21.
+      </h3>
+<p>
+       A University of Pennsylvania embedded systems final project, Fall 2026.
+      </p>
+</div>
+<div>
+<span class="tag">
+       Team members
+      </span>
+<p style="margin-top:17px">
+       Jiahao Ren
+       <br/>
+       Wenbo Qu
+       <br/>
+       Wenhao Lai
+      </p>
+</div>
+<div>
+<span class="tag">
+       Project links
+      </span>
+<div class="linklist" style="margin-top:17px">
+<a href="https://github.com/upenn-embedded/ese5190f26-final-t21" rel="noopener noreferrer" target="_blank">
+        GitHub source repository ↗
+       </a>
+<a href="#architecture">
+        Architecture diagram ↗
+       </a>
+<a href="#validation">
+        SRS / HRS validation ↗
+       </a>
+<a href="#video">
+        Demo video section ↗
+       </a>
+</div>
+</div>
+</div>
+<div class="footerline">
+<span>
+      © 2026 Milk Frog — Team 21, University of Pennsylvania
+     </span>
+<span>
+      Prototype documentation · See validation limitations above
+     </span>
+</div>
+</div>
+</footer>
+<div aria-hidden="true" aria-label="Enlarged project image" aria-modal="true" class="lightbox" id="lightbox" role="dialog">
+<button aria-label="Close image" id="lightbox-close">
+    ×
+   </button>
+<img alt="" id="lightbox-img"/>
+</div>
+</body>
+</html>

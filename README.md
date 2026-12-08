@@ -1,14 +1,18 @@
 # Gesture-Controlled Smart Delivery Robot
 
 **Course:** ESE 5190 – Smart Devices, Fall 2026  
-**Project Type:** Three-Wheel Differential-Drive Robot  
+**Project Type:** Four-wheel smart delivery robot (original proposal: three-wheel differential drive)  
 **Team:** Milk Frog (Team 21)  
 **Members:** Jiahao Ren, Wenbo Qu, Wenhao Lai  
 **Repository:** https://github.com/upenn-embedded/ese5190f26-final-t21
 
 > **Project update — November 13, 2026:** The sections marked *Original Proposal* below document our initial plan. During Sprint #1, we began transitioning from the originally proposed Bluetooth interface to **ESP32 Wi-Fi / Blynk remote control** and exploring **camera-based visual following on a Raspberry Pi 5 (8 GB)**. The original block diagram and certain SRS/HRS requirements still show Bluetooth and preliminary obstacle-sensing hardware; these items require an updated design review and confirmation with our Account Manager. See [Sprint #1](#sprint-1--november-13-2026) for current progress.
 
+**Final website:** [Milk Frog — Final Project](https://upenn-embedded.github.io/ese5190f26-final-t21/)
+
 ## Table of Contents
+
+- [Final Project Report](#final-project-report)
 
 - [1. Abstract](#1-abstract)
 - [2. Motivation](#2-motivation)
@@ -647,3 +651,134 @@ Our next priority is to assemble the chassis and integrate the independently tes
 We will focus on connecting the gesture recognition, ultrasonic sensing, Wi-Fi communication, and Raspberry Pi AI system with the main motor controller.
 
 We will also complete additional SRS/HRS validation tests and document measured performance, integration challenges, and remaining risks before the final demonstration.
+
+
+[Original MVP demonstration report](MVP_Demo.md)
+
+
+---
+
+# Final Project Report
+
+## Final hardware
+
+The completed prototype uses a four-wheel car base with Raspberry Pi 5 hardware, ATmega328PB safety logic, two ESP32 boards, a PAJ7620U2 gesture sensor, front ultrasonic sensing, an analog pressure sensor and indicator LEDs. The phone controls the robot through Blynk Wi-Fi; the remote gesture transmitter sends messages through ESP-NOW. The project originally proposed a three-wheel platform and Bluetooth, but its final implementation differs.
+
+![Final robot — side view](docs/assets/final_angle_side.webp)
+![Final robot — front view](docs/assets/final_angle_front.webp)
+![Final robot — top view](docs/assets/final_angle_top.webp)
+
+## Software and communication architecture
+
+1. PAJ7620U2 → I2C → ESP32 #1 → ESP-NOW → ESP32 #2.
+2. Blynk phone interface → Wi-Fi → ESP32 #2.
+3. ESP32 #2 → wired control → ATmega328PB; front ultrasonic and pressure sensors → ATmega328PB.
+4. ATmega328PB motion/override logic and Raspberry Pi-based perception interact with the on-board vehicle-control system. Exact physical motor-interface wiring should be confirmed from deployed source.
+
+The latest ATmega328PB C source uses a Timer0 1-ms counter, Timer1 and a pin-change interrupt to time ultrasonic echoes, ADC0/PC0 for the analog pressure sensor, a PB7 button for manual/automatic mode selection, red/blue indicator LEDs, and a forward-brake-neutral-reverse state machine. In the code, `DISTANCE_THRESHOLD` is `40.0f` cm and `PRESSURE_THRESHOLD` is `500` ADC counts. These are programmed thresholds, **not measured outcomes**.
+
+## Final demonstration
+
+The 2:41 video demonstrates the team introduction, phone control, hand-gesture control, pressure and ultrasonic sensing, mode switching, and person-following/vision footage. The video has English captions and is hosted within the website `docs/assets/` folder.
+
+
+Validation is based on retained Sprint/MVP records, final demonstration footage, firmware inspection and a fresh run of the repository’s Python unit tests. Recorded observations are distinguished from configured values. Missing physical measurements are reported as limitations; the original requirement IDs and targets are retained.
+
+## Software requirements (SRS) — validation
+
+| ID | Original target | Result and evidence | Status |
+|---|---|---|---|
+| SRS-01 | Five movement commands: forward, backward, left, right, stop. | Phone and gesture drive demonstration; 5 command types implemented. Reverse gesture required a repeat; no complete trial count. | Partial |
+| SRS-02 | Stop within 300 ms for a front obstacle closer than 20 cm. | Obstacle insertion during forward driving produced a stop. Firmware uses a 40 cm threshold, 60 ms sensing period and 200 ms brake command. Physical stop latency not recorded. | Partial |
+| SRS-03 | Rear warning within 300 ms for an obstacle closer than 20 cm. | Rear warning not demonstrated in the final scope. | Not demonstrated |
+| SRS-04 | Bluetooth command response within 200 ms. | Blynk Wi-Fi and ESP-NOW replace Bluetooth. Demonstrated remote movement; latency not measured. | Revised design |
+| SRS-05 | Stop within 1 s after Bluetooth link loss. | ESP-NOW receiver implements a 1000 ms inactivity timeout; vehicle-level link-loss behavior not tested in retained records. | Code evidence |
+| SRS-06 | At least 4 supported gestures with response within 500 ms. | Sprint 2 serial-monitor test recognized 6 gesture types (UP, DOWN, LEFT, RIGHT, FORWARD, BACKWARD); final sender maps 5 gesture types to motion/stop. End-to-end 500 ms target unverified. | Partial |
+| SRS-07 | Safety braking takes priority over forward commands. | MVP obstacle test blocked forward commands from 2 control sources: Blynk and gesture remote. Final firmware uses a 40 cm threshold. | Functional pass |
+| SRS-08 | YOLO-based human detection and tracking. | Sprint 2 recorded tracking ID 1, confidence 0.94, direction RIGHT; NO PERSON also demonstrated. Re-run of target-selection and GPIO-output unit tests: 9/9 passed (5 + 4). Not a tracking accuracy measurement. | Validated subsystem |
+
+## Hardware requirements (HRS) — validation
+
+| ID | Original target | Result and evidence | Status |
+|---|---|---|---|
+| HRS-01 | Two independently driven DC motors and one passive caster. | Four-wheel chassis replaced original three-wheel layout; vehicle movement demonstrated. Original drive topology not retained. | Revised design |
+| HRS-02 | Front obstacle detection at distances of at least 20 cm. | Front ultrasonic sensor integrated and obstacle stop demonstrated. Firmware threshold 40 cm; calibrated detection range not recorded. | Partial |
+| HRS-03 | Rear obstacle detection at distances of at least 20 cm. | No rear sensing validation in retained final records. | Not demonstrated |
+| HRS-04 | At least one analog sensor sampled by MCU ADC. | Pressure sensor sampled through ADC0/PC0 (10-bit ADC); threshold 500 counts drives blue LED. Final video shows pressure indication; raw ADC samples not retained. | Functional pass |
+| HRS-05 | PAJ7620U2 gesture sensor integrated through I2C. | Sprint 2 connected sensor over I2C and recorded 6 recognized gesture types with serial output; final remote uses configured 100 kHz I2C. | Functional pass |
+| HRS-06 | Bluetooth module exchanges movement commands with MCU. | Two ESP32 boards provide Blynk Wi-Fi and ESP-NOW command transport instead of Bluetooth. | Revised design |
+| HRS-07 | Independent control of two motors and a buzzer. | Vehicle drive and LEDs demonstrated; independent motor channel and buzzer validation not retained. | Partial |
+
+## Validation evidence
+
+[Final demonstration video](https://upenn-embedded.github.io/ese5190f26-final-t21/#video) · [Python unit-test log](docs/evidence/unit_tests.txt)
+
+### SRS-06 — Gesture recognition
+
+**Method:** Perform supported gestures and observe serial output; demonstrate remote motion.
+
+**Result:** 6 distinct gesture types recognized in Sprint 2; 500 ms response not measured.
+
+![Gesture recognition evidence](docs/evidence/mvp_gesture.webp)
+
+[Original Sprint capture](https://github.com/user-attachments/assets/dfeb86b8-2a17-4d44-b165-284c90897978)
+
+### SRS-07 — Safety arbitration
+
+**Method:** Place an obstacle in front of the robot; request forward motion from each remote input.
+
+**Result:** 2 command sources blocked in documented MVP demonstration; stopping latency not recorded.
+
+![Safety arbitration evidence](docs/evidence/mvp_obstacle.webp)
+
+### SRS-08 — Vision and tracking
+
+**Method:** Move a person into and out of the camera view; re-run pure Python tests.
+
+**Result:** Recorded confidence 0.94 (one detection); 9/9 unit tests passed.
+
+![Vision and tracking evidence](docs/evidence/detected.webp)
+
+[Original Sprint capture](https://github.com/user-attachments/assets/41495874-7b86-41aa-b00f-b3b0270e549a)
+
+### HRS-02 — Front ultrasonic sensing
+
+**Method:** Place an obstacle in front of the installed sensor during forward motion.
+
+**Result:** Functional stop observed; 40 cm configured threshold, not a measured range.
+
+![Front ultrasonic sensing evidence](docs/evidence/four_wheel_robot_ultrasonic.webp)
+
+### HRS-04 — Analog pressure sensing
+
+**Method:** Apply pressure and observe blue LED in final demonstration; inspect ADC path.
+
+**Result:** 1 analog input, 10-bit ADC, 500-count configured threshold; raw readings unavailable.
+
+![Analog pressure sensing evidence](docs/assets/robot_build.webp)
+
+### HRS-05 — I2C gesture peripheral
+
+**Method:** Connect sensor over I2C and observe serial output for distinct gestures.
+
+**Result:** 6 gesture types recognized; bus waveform not captured.
+
+![I2C gesture peripheral evidence](docs/evidence/gesture_remote_closeup.webp)
+
+[Original Sprint capture](https://github.com/user-attachments/assets/dfeb86b8-2a17-4d44-b165-284c90897978)
+
+## Engineering reflections
+
+- **Learned:** Embedded systems become significantly more challenging when Wi-Fi, ESP-NOW, microcontroller state machines, analog sensing and Raspberry Pi computer vision must operate together.
+- **Successes:** Integrated two remote command sources and physical safety sensing with a four-wheel prototype. The latest demonstration also shows a mode button and person-tracking screen.
+- **Challenges:** Chassis selection, interface integration, exposed wiring and an initially inconsistent backward gesture required iteration and careful observation of real outputs.
+- **Changes:** The design moved from a three-wheel Bluetooth plan to a four-wheel Wi-Fi/ESP-NOW platform. Those changes must be reflected in requirement grading.
+- **Next steps:** Quantify stop distance/delay, gesture accuracy, pressure sensor readings and following behavior; improve cable management, power integrity and failure-mode testing.
+
+## Appendix — External libraries and interfaces
+
+- **Blynk / WiFi / WiFiClient:** the phone dashboard sends virtual-pin events through Blynk over Wi-Fi; the receiver callbacks convert these events to command states. The library handles network connection and event dispatch.
+- **ESP-NOW / ESP Wi-Fi / FreeRTOS queue:** the sender transmits short command messages to a configured peer over the 2.4 GHz Wi-Fi radio. Receive callbacks enqueue commands for processing outside the callback. The receiver uses an inactivity timeout for gesture commands.
+- **Wire / DFRobot_PAJ7620U2:** Wire implements I2C transactions; the sensor library initializes sensor registers and reads gesture flags, which the sender maps to movement commands. The sender configures a 100 kHz bus.
+- **Picamera2 / libcamera / OpenCV:** camera frames are acquired through the camera pipeline, processed and encoded for streaming. **Ultralytics YOLO11 Nano / ByteTrack** detect people and associate detections across frames using tracking IDs. The project’s target-selection and direction-output modules convert tracking results into control states. **gpiozero** drives GPIO outputs; **Flask** serves the live camera stream.
+- The ATmega328PB application uses register-level C for ADC sampling, timer/interrupt-based ultrasonic sensing, LED feedback and motion arbitration. External library internals were not independently audited; the explanations describe how the project uses them.
