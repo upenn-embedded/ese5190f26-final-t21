@@ -1,8 +1,15 @@
 # Milk Frog — Gesture-Controlled Smart Delivery Robot
 
 **ESE 5190 – Smart Devices | Fall 2026 | University of Pennsylvania**  
-**Team 21:** Jiahao Ren, Wenbo Qu, Wenhao Lai  
-**Final report update:** December 7, 2026  
+
+**Team Number:** T21 **Team Name:** Milk Frog
+
+| Team Member Name | Email Address |
+| --- | --- |
+| Jiahao Ren | [jiahren@engineering.upenn.edu](mailto:jiahren@engineering.upenn.edu) |
+| Wenbo Qu | [qu8@engineering.upenn.edu](mailto:qu8@engineering.upenn.edu) |
+| Wenhao Lai | [wenhao03@engineering.upenn.edu](mailto:wenhao03@engineering.upenn.edu) |
+
 **Repository:** https://github.com/upenn-embedded/ese5190f26-final-t21  
 **Project website:** [Milk Frog — Final Project](https://upenn-embedded.github.io/ese5190f26-final-t21/)
 
